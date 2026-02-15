@@ -1,0 +1,49 @@
+<div class="weapon-fields">
+  <div class="form-group">
+    <label>Weapon Type</label>
+    <input name="system.weaponType" type="text" value="{{system.weaponType}}" />
+  </div>
+
+  <div class="form-group">
+    <label>Handedness</label>
+    <select name="system.handedness">
+      <option value="one-handed" {{#if (eq system.handedness "one-handed")}}selected{{/if}}>One-Handed</option>
+      <option value="two-handed" {{#if (eq system.handedness "two-handed")}}selected{{/if}}>Two-Handed</option>
+    </select>
+  </div>
+
+  <div class="form-group">
+    <label>Accuracy</label>
+    <input name="system.accuracy" type="number" value="{{system.accuracy}}" />
+  </div>
+
+  <div class="form-group">
+    <label>Damage</label>
+    <input name="system.damage" type="number" value="{{system.damage}}" />
+  </div>
+
+  <div class="form-group">
+    <label>Range</label>
+    <input name="system.range" type="text" value="{{system.range}}" />
+  </div>
+
+  <div class="form-group">
+    <label>Proficiency</label>
+    <input name="system.proficiency" type="text" value="{{system.proficiency}}" />
+  </div>
+
+  <div class="form-group">
+    <label>Is Catalyst</label>
+    <input name="system.isCatalyst" type="checkbox" {{#if system.isCatalyst}}checked{{/if}} />
+  </div>
+
+  <div class="form-group">
+    <label>Price</label>
+    <input name="system.price" type="number" value="{{system.price}}" min="0" />
+  </div>
+
+  <div class="form-group">
+    <label>Notes</label>
+    <textarea name="system.notes" rows="2">{{system.notes}}</textarea>
+  </div>
+</div>

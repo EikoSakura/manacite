@@ -1,0 +1,512 @@
+/* ==========================================
+   MANACITE — Foundry VTT System Stylesheet
+   JRPG / Anime aesthetic
+   ========================================== */
+
+:root {
+  --manacite-primary: #4a90d9;
+  --manacite-secondary: #7c5cbf;
+  --manacite-accent: #e8a838;
+  --manacite-hp: #d94a4a;
+  --manacite-mp: #4a7dd9;
+  --manacite-bg: #1a1a2e;
+  --manacite-bg-light: #25253e;
+  --manacite-bg-card: #2d2d4a;
+  --manacite-text: #e0e0f0;
+  --manacite-text-muted: #8888aa;
+  --manacite-border: #3a3a5e;
+  --manacite-success: #4ad97a;
+  --manacite-danger: #d94a4a;
+  --manacite-warning: #e8a838;
+}
+
+/* ── Sheet Container ── */
+.manacite.sheet {
+  background: var(--manacite-bg);
+  color: var(--manacite-text);
+  font-family: "Segoe UI", "Noto Sans", Arial, sans-serif;
+  font-size: 13px;
+  padding: 8px;
+}
+
+.manacite.sheet input,
+.manacite.sheet select,
+.manacite.sheet textarea {
+  background: var(--manacite-bg-light);
+  color: var(--manacite-text);
+  border: 1px solid var(--manacite-border);
+  border-radius: 3px;
+  padding: 2px 4px;
+  font-size: 12px;
+}
+
+.manacite.sheet input:focus,
+.manacite.sheet select:focus,
+.manacite.sheet textarea:focus {
+  outline: none;
+  border-color: var(--manacite-primary);
+  box-shadow: 0 0 3px var(--manacite-primary);
+}
+
+.manacite.sheet input[type="number"] {
+  width: 48px;
+  text-align: center;
+}
+
+.manacite.sheet input[type="checkbox"] {
+  width: auto;
+}
+
+/* ── Header ── */
+.manacite .sheet-header {
+  display: flex;
+  gap: 12px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--manacite-border);
+  margin-bottom: 8px;
+}
+
+.manacite .profile-img {
+  width: 80px;
+  height: 80px;
+  border-radius: 8px;
+  border: 2px solid var(--manacite-accent);
+  object-fit: cover;
+}
+
+.manacite .header-fields {
+  flex: 1;
+}
+
+.manacite .header-fields h1 {
+  margin: 0 0 4px;
+  font-size: 18px;
+  color: var(--manacite-accent);
+}
+
+.manacite .header-fields h1 input {
+  font-size: 18px;
+  font-weight: bold;
+  color: var(--manacite-accent);
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid transparent;
+  width: 100%;
+}
+
+.manacite .header-fields h1 input:focus {
+  border-bottom-color: var(--manacite-accent);
+  box-shadow: none;
+}
+
+.manacite .header-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.manacite .header-details .detail {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.manacite .header-details label {
+  font-weight: bold;
+  color: var(--manacite-text-muted);
+  font-size: 11px;
+  text-transform: uppercase;
+}
+
+/* ── Resource Bars ── */
+.manacite .resource-bars {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.manacite .resource {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.manacite .resource label {
+  font-weight: bold;
+  font-size: 14px;
+  min-width: 24px;
+}
+
+.manacite .bar-container {
+  flex: 1;
+  position: relative;
+  height: 22px;
+  background: var(--manacite-bg-light);
+  border-radius: 4px;
+  border: 1px solid var(--manacite-border);
+  overflow: hidden;
+}
+
+.manacite .bar-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.3s ease;
+}
+
+.manacite .hp-fill {
+  background: linear-gradient(to right, var(--manacite-hp), #e06060);
+}
+
+.manacite .mp-fill {
+  background: linear-gradient(to right, var(--manacite-mp), #6090e0);
+}
+
+.manacite .hp-bar label {
+  color: var(--manacite-hp);
+}
+
+.manacite .mp-bar label {
+  color: var(--manacite-mp);
+}
+
+.manacite .bar-text {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  font-size: 12px;
+  font-weight: bold;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+.manacite .bar-text input {
+  width: 36px;
+  background: transparent;
+  border: none;
+  color: var(--manacite-text);
+  text-align: right;
+  font-weight: bold;
+  font-size: 12px;
+  padding: 0;
+}
+
+.manacite .bar-text span {
+  margin-left: 2px;
+}
+
+/* ── Stats Grid ── */
+.manacite .stats-grid {
+  margin-bottom: 10px;
+}
+
+.manacite .stats-grid h2,
+.manacite .derived-stats h2,
+.manacite .inventory h2,
+.manacite .manacite-section h2,
+.manacite .traits-section h2,
+.manacite .biography h2,
+.manacite .combat-values h2,
+.manacite .resistances h2,
+.manacite .abilities-section h2,
+.manacite .notes h2 {
+  font-size: 14px;
+  color: var(--manacite-accent);
+  border-bottom: 1px solid var(--manacite-border);
+  padding-bottom: 3px;
+  margin: 8px 0 6px;
+}
+
+.manacite .stat-list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.manacite .stat-block {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--manacite-bg-card);
+  padding: 4px 6px;
+  border-radius: 4px;
+  border: 1px solid var(--manacite-border);
+}
+
+.manacite .stat-label {
+  font-weight: bold;
+  color: var(--manacite-primary);
+  min-width: 28px;
+  font-size: 11px;
+}
+
+.manacite .stat-input {
+  width: 36px !important;
+}
+
+.manacite .stat-mod {
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.manacite .stat-mod.positive {
+  color: var(--manacite-success);
+}
+
+.manacite .stat-mod.negative {
+  color: var(--manacite-danger);
+}
+
+.manacite .stat-total {
+  color: var(--manacite-text-muted);
+  font-size: 11px;
+}
+
+.manacite .stat-growth {
+  color: var(--manacite-secondary);
+  font-size: 10px;
+  margin-left: auto;
+}
+
+/* ── Derived Stats ── */
+.manacite .derived-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+}
+
+.manacite .derived-stat {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--manacite-bg-card);
+  padding: 3px 6px;
+  border-radius: 3px;
+  border: 1px solid var(--manacite-border);
+}
+
+.manacite .derived-stat label {
+  color: var(--manacite-text-muted);
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.manacite .derived-stat span {
+  color: var(--manacite-text);
+  font-weight: bold;
+}
+
+/* ── Item Lists ── */
+.manacite .item-list h3 {
+  font-size: 12px;
+  color: var(--manacite-secondary);
+  margin: 6px 0 3px;
+}
+
+.manacite .item-entry,
+.manacite .manacite-entry,
+.manacite .trait-entry,
+.manacite .ability-entry {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 6px;
+  border-bottom: 1px solid var(--manacite-border);
+}
+
+.manacite .item-entry:hover,
+.manacite .manacite-entry:hover,
+.manacite .trait-entry:hover,
+.manacite .ability-entry:hover {
+  background: var(--manacite-bg-light);
+}
+
+.manacite .item-name {
+  flex: 1;
+  font-weight: bold;
+}
+
+.manacite .item-detail {
+  color: var(--manacite-text-muted);
+  font-size: 11px;
+}
+
+.manacite .manacite-mr {
+  color: var(--manacite-accent);
+  font-weight: bold;
+  font-size: 11px;
+}
+
+.manacite .manacite-type {
+  color: var(--manacite-secondary);
+  font-size: 11px;
+  text-transform: capitalize;
+}
+
+.manacite .manacite-mp {
+  color: var(--manacite-mp);
+  font-size: 11px;
+}
+
+.manacite .mastered-badge {
+  background: var(--manacite-accent);
+  color: var(--manacite-bg);
+  font-size: 10px;
+  font-weight: bold;
+  padding: 1px 4px;
+  border-radius: 3px;
+  text-transform: uppercase;
+}
+
+.manacite .trait-effect,
+.manacite .ability-effect {
+  color: var(--manacite-text-muted);
+  font-size: 11px;
+  flex: 2;
+}
+
+.manacite .ability-type {
+  color: var(--manacite-secondary);
+  font-size: 11px;
+  text-transform: capitalize;
+  min-width: 50px;
+}
+
+/* ── Combat Values (Monster) ── */
+.manacite .combat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.manacite .combat-grid > div {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.manacite .combat-grid label {
+  font-size: 11px;
+  color: var(--manacite-text-muted);
+  min-width: 70px;
+}
+
+/* ── Resistances ── */
+.manacite .resistance-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.manacite .resistance-entry {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.manacite .resistance-entry label {
+  font-size: 11px;
+  color: var(--manacite-text-muted);
+  text-transform: capitalize;
+}
+
+.manacite .resistance-entry select {
+  font-size: 11px;
+}
+
+/* ── Biography / Notes ── */
+.manacite .biography .editor,
+.manacite .notes .editor {
+  min-height: 60px;
+  background: var(--manacite-bg-light);
+  border: 1px solid var(--manacite-border);
+  border-radius: 4px;
+  padding: 6px;
+}
+
+/* ── Item Sheet ── */
+.manacite.item-sheet .sheet-header {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--manacite-border);
+  margin-bottom: 8px;
+}
+
+.manacite.item-sheet .item-type-badge {
+  background: var(--manacite-secondary);
+  color: white;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  text-transform: capitalize;
+  font-weight: bold;
+}
+
+.manacite.item-sheet .form-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.manacite.item-sheet .form-group label {
+  min-width: 110px;
+  font-weight: bold;
+  color: var(--manacite-text-muted);
+  font-size: 12px;
+}
+
+.manacite.item-sheet .form-group input[type="text"],
+.manacite.item-sheet .form-group select,
+.manacite.item-sheet .form-group textarea {
+  flex: 1;
+}
+
+.manacite.item-sheet .form-group textarea {
+  resize: vertical;
+}
+
+.manacite.item-sheet .inline-inputs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 1;
+}
+
+.manacite.item-sheet .inline-inputs input {
+  width: 48px;
+}
+
+.manacite.item-sheet .inline-inputs span {
+  color: var(--manacite-text-muted);
+  font-size: 12px;
+}
+
+.manacite.item-sheet h3 {
+  font-size: 13px;
+  color: var(--manacite-accent);
+  margin: 10px 0 6px;
+  border-bottom: 1px solid var(--manacite-border);
+  padding-bottom: 3px;
+}
+
+.manacite.item-sheet .bonus-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 4px;
+}
+
+.manacite.item-sheet .bonus-grid .form-group {
+  margin-bottom: 2px;
+}
+
+.manacite.item-sheet .bonus-grid label {
+  min-width: 70px;
+}

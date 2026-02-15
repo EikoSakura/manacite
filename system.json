@@ -1,0 +1,49 @@
+{
+  "id": "manacite",
+  "title": "Manacite",
+  "description": "A d100 roll-under TTRPG with Manacite-driven progression.",
+  "version": "0.2.0",
+  "compatibility": {
+    "minimum": "13",
+    "verified": "13.341"
+  },
+  "authors": [
+    {
+      "name": "Manacite Dev Team"
+    }
+  ],
+  "esmodules": ["manacite.mjs"],
+  "styles": ["css/manacite.css"],
+  "languages": [
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    }
+  ],
+  "documentTypes": {
+    "Actor": {
+      "character": {
+        "htmlFields": ["system.biography"]
+      },
+      "monster": {
+        "htmlFields": ["system.notes"]
+      }
+    },
+    "Item": {
+      "manacite": {},
+      "weapon": {},
+      "armor": {},
+      "accessory": {},
+      "consumable": {},
+      "trait": {}
+    }
+  },
+  "grid": {
+    "type": 1,
+    "distance": 1,
+    "units": "sq"
+  },
+  "primaryTokenAttribute": "hp",
+  "secondaryTokenAttribute": "mp"
+}

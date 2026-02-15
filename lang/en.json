@@ -1,0 +1,82 @@
+{
+  "MANACITE.Stat.Str": "Strength",
+  "MANACITE.Stat.Vit": "Vitality",
+  "MANACITE.Stat.Agi": "Agility",
+  "MANACITE.Stat.Dex": "Dexterity",
+  "MANACITE.Stat.Int": "Intelligence",
+  "MANACITE.Stat.Spr": "Spirit",
+  "MANACITE.Stat.Cha": "Charm",
+  "MANACITE.Stat.Luk": "Luck",
+  "MANACITE.Stat.StrAbbr": "STR",
+  "MANACITE.Stat.VitAbbr": "VIT",
+  "MANACITE.Stat.AgiAbbr": "AGI",
+  "MANACITE.Stat.DexAbbr": "DEX",
+  "MANACITE.Stat.IntAbbr": "INT",
+  "MANACITE.Stat.SprAbbr": "SPR",
+  "MANACITE.Stat.ChaAbbr": "CHA",
+  "MANACITE.Stat.LukAbbr": "LUK",
+
+  "MANACITE.Ancestry.Human": "Human",
+  "MANACITE.Ancestry.Slime": "Slime",
+  "MANACITE.Ancestry.Ogre": "Ogre",
+  "MANACITE.Ancestry.Manticore": "Manticore",
+  "MANACITE.Ancestry.Kindred": "Kindred",
+
+  "MANACITE.Kindred.Wolf": "Wolf",
+  "MANACITE.Kindred.Cat": "Cat",
+  "MANACITE.Kindred.Fox": "Fox",
+  "MANACITE.Kindred.Rabbit": "Rabbit",
+  "MANACITE.Kindred.Bird": "Bird",
+  "MANACITE.Kindred.Bear": "Bear",
+
+  "MANACITE.Role.Brute": "Brute",
+  "MANACITE.Role.Ambusher": "Ambusher",
+  "MANACITE.Role.Caster": "Caster",
+  "MANACITE.Role.Artillery": "Artillery",
+  "MANACITE.Role.Support": "Support",
+  "MANACITE.Role.Minion": "Minion",
+
+  "MANACITE.AbilityType.Art": "Art",
+  "MANACITE.AbilityType.Magic": "Magic",
+  "MANACITE.AbilityType.Passive": "Passive",
+  "MANACITE.AbilityType.Reaction": "Reaction",
+
+  "MANACITE.Eva.Physical": "Physical Evasion",
+  "MANACITE.Eva.Magical": "Magical Evasion",
+  "MANACITE.Eva.None": "None",
+
+  "MANACITE.Handedness.OneHanded": "One-Handed",
+  "MANACITE.Handedness.TwoHanded": "Two-Handed",
+
+  "MANACITE.ArmorSlot.Body": "Body",
+  "MANACITE.ArmorSlot.Head": "Head",
+  "MANACITE.ArmorSlot.Shield": "Shield",
+
+  "MANACITE.Consumable.HealHP": "Heal HP",
+  "MANACITE.Consumable.HealMP": "Heal MP",
+  "MANACITE.Consumable.CureStatus": "Cure Status",
+  "MANACITE.Consumable.Escape": "Escape",
+  "MANACITE.Consumable.Camping": "Camping",
+
+  "MANACITE.Trait.Personality": "Personality",
+  "MANACITE.Trait.Combat": "Combat",
+  "MANACITE.Trait.Utility": "Utility",
+
+  "MANACITE.Damage.Normal": "Normal",
+  "MANACITE.Damage.Resist": "Resist",
+  "MANACITE.Damage.Weak": "Weak",
+  "MANACITE.Damage.Immune": "Immune",
+  "MANACITE.Damage.Absorb": "Absorb",
+
+  "MANACITE.DamageType.Physical": "Physical",
+  "MANACITE.DamageType.Magical": "Magical",
+  "MANACITE.DamageType.Fire": "Fire",
+  "MANACITE.DamageType.Ice": "Ice",
+  "MANACITE.DamageType.Lightning": "Lightning",
+  "MANACITE.DamageType.Light": "Light",
+  "MANACITE.DamageType.Dark": "Dark",
+
+  "MANACITE.Sheet.Character": "Manacite Character Sheet",
+  "MANACITE.Sheet.Monster": "Manacite Monster Sheet",
+  "MANACITE.Sheet.Item": "Manacite Item Sheet"
+}
