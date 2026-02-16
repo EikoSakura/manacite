@@ -1,0 +1,40 @@
+<div class="armor-fields">
+  <div class="form-group">
+    <label>Armor Slot</label>
+    <select name="system.armorSlot">
+      <option value="body" {{#if (eq system.armorSlot "body")}}selected{{/if}}>Body</option>
+      <option value="head" {{#if (eq system.armorSlot "head")}}selected{{/if}}>Head</option>
+      <option value="shield" {{#if (eq system.armorSlot "shield")}}selected{{/if}}>Shield</option>
+    </select>
+  </div>
+
+  <div class="form-group">
+    <label>P.DEF</label>
+    <input name="system.pdef" type="number" value="{{system.pdef}}" />
+  </div>
+
+  <div class="form-group">
+    <label>M.DEF</label>
+    <input name="system.mdef" type="number" value="{{system.mdef}}" />
+  </div>
+
+  <div class="form-group">
+    <label>Proficiency</label>
+    <input name="system.proficiency" type="text" value="{{system.proficiency}}" />
+  </div>
+
+  <div class="form-group">
+    <label>Movement Penalty</label>
+    <input name="system.movementPenalty" type="number" value="{{system.movementPenalty}}" max="0" />
+  </div>
+
+  <div class="form-group">
+    <label>Price</label>
+    <input name="system.price" type="number" value="{{system.price}}" min="0" />
+  </div>
+
+  <div class="form-group">
+    <label>Notes</label>
+    <textarea name="system.notes" rows="2">{{system.notes}}</textarea>
+  </div>
+</div>

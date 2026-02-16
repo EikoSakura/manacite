@@ -1,0 +1,32 @@
+<div class="consumable-fields">
+  <div class="form-group">
+    <label>Effect Type</label>
+    <select name="system.effectType">
+      <option value="heal_hp" {{#if (eq system.effectType "heal_hp")}}selected{{/if}}>Heal HP</option>
+      <option value="heal_mp" {{#if (eq system.effectType "heal_mp")}}selected{{/if}}>Heal MP</option>
+      <option value="cure_status" {{#if (eq system.effectType "cure_status")}}selected{{/if}}>Cure Status</option>
+      <option value="escape" {{#if (eq system.effectType "escape")}}selected{{/if}}>Escape</option>
+      <option value="camping" {{#if (eq system.effectType "camping")}}selected{{/if}}>Camping</option>
+    </select>
+  </div>
+
+  <div class="form-group">
+    <label>Value</label>
+    <input name="system.value" type="number" value="{{system.value}}" />
+  </div>
+
+  <div class="form-group">
+    <label>Status Cured</label>
+    <input name="system.statusCured" type="text" value="{{system.statusCured}}" />
+  </div>
+
+  <div class="form-group">
+    <label>Quantity</label>
+    <input name="system.quantity" type="number" value="{{system.quantity}}" min="0" />
+  </div>
+
+  <div class="form-group">
+    <label>Price</label>
+    <input name="system.price" type="number" value="{{system.price}}" min="0" />
+  </div>
+</div>

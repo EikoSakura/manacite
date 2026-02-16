@@ -1,0 +1,13 @@
+<form class="manacite item-sheet {{itemType}}" autocomplete="off">
+  <header class="sheet-header">
+    <img class="profile-img" src="{{item.img}}" alt="{{item.name}}" width="48" height="48" />
+    <h1>
+      <input name="name" type="text" value="{{item.name}}" placeholder="Item Name" />
+    </h1>
+    <span class="item-type-badge">{{itemType}}</span>
+  </header>
+
+  <section class="sheet-body">
+    {{> typePartial}}
+  </section>
+</form>

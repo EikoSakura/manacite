@@ -1,0 +1,154 @@
+<form class="manacite monster-sheet" autocomplete="off">
+  {{!-- Header --}}
+  <header class="sheet-header">
+    <img class="profile-img" src="{{actor.img}}" alt="{{actor.name}}" />
+    <div class="header-fields">
+      <h1>
+        <input name="name" type="text" value="{{actor.name}}" placeholder="Monster Name" />
+      </h1>
+      <div class="header-details">
+        <div class="detail">
+          <label>Level</label>
+          <input name="system.level" type="number" value="{{system.level}}" min="1" />
+        </div>
+        <div class="detail">
+          <label>Rank</label>
+          <select name="system.rank">
+            {{#each (array "F" "E" "D" "C" "B" "A" "S")}}
+              <option value="{{this}}" {{#if (eq this ../system.rank)}}selected{{/if}}>{{this}}</option>
+            {{/each}}
+          </select>
+        </div>
+        <div class="detail">
+          <label>Role</label>
+          <input name="system.role" type="text" value="{{system.role}}" />
+        </div>
+        <div class="detail">
+          <label>Size</label>
+          <input name="system.size" type="number" value="{{system.size}}" min="0.5" step="0.5" />
+        </div>
+        <div class="detail">
+          <label>XP Reward</label>
+          <input name="system.xpReward" type="number" value="{{system.xpReward}}" min="0" />
+        </div>
+        <div class="detail">
+          <label>Can Fly</label>
+          <input name="system.canFly" type="checkbox" {{#if system.canFly}}checked{{/if}} />
+        </div>
+      </div>
+    </div>
+  </header>
+
+  {{!-- Resource Bars --}}
+  <section class="resource-bars">
+    <div class="resource hp-bar">
+      <label>HP</label>
+      <div class="bar-container">
+        <div class="bar-fill hp-fill" style="width: {{pct hp.value hp.max}}%"></div>
+        <div class="bar-text">
+          <input name="system.hp.value" type="number" value="{{hp.value}}" min="0" max="{{hp.max}}" />
+          <span>/ {{hp.max}}</span>
+        </div>
+      </div>
+    </div>
+    <div class="resource mp-bar">
+      <label>MP</label>
+      <div class="bar-container">
+        <div class="bar-fill mp-fill" style="width: {{pct mp.value mp.max}}%"></div>
+        <div class="bar-text">
+          <input name="system.mp.value" type="number" value="{{mp.value}}" min="0" max="{{mp.max}}" />
+          <span>/ {{mp.max}}</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {{!-- Core Stats --}}
+  <section class="stats-grid">
+    <h2>Stats</h2>
+    <div class="stat-list">
+      {{#each stats as |stat key|}}
+      <div class="stat-block">
+        <span class="stat-label">{{statLabel key}}</span>
+        <input name="system.stats.{{key}}.base" type="number" value="{{stat.base}}" min="0" class="stat-input" />
+        {{#if stat.mod}}
+          <span class="stat-mod">{{signed stat.mod}}</span>
+        {{/if}}
+        <span class="stat-total">= {{add stat.base stat.mod}}</span>
+      </div>
+      {{/each}}
+    </div>
+  </section>
+
+  {{!-- Combat Values (built-in weapon/armor stats) --}}
+  <section class="combat-values">
+    <h2>Combat Values</h2>
+    <div class="combat-grid">
+      <div><label>Weapon Acc</label><input name="system.weaponAccuracy" type="number" value="{{system.weaponAccuracy}}" /></div>
+      <div><label>Weapon Dmg</label><input name="system.weaponDamage" type="number" value="{{system.weaponDamage}}" /></div>
+      <div><label>Catalyst Acc</label><input name="system.catalystAccuracy" type="number" value="{{system.catalystAccuracy}}" /></div>
+      <div><label>Catalyst Dmg</label><input name="system.catalystDamage" type="number" value="{{system.catalystDamage}}" /></div>
+      <div><label>Armor P.DEF</label><input name="system.armorPDef" type="number" value="{{system.armorPDef}}" /></div>
+      <div><label>Armor M.DEF</label><input name="system.armorMDef" type="number" value="{{system.armorMDef}}" /></div>
+    </div>
+  </section>
+
+  {{!-- Derived Stats --}}
+  <section class="derived-stats">
+    <h2>Derived Stats</h2>
+    <div class="derived-grid">
+      <div class="derived-stat"><label>P.Hit</label><span>{{derived.pHit}}</span></div>
+      <div class="derived-stat"><label>M.Hit</label><span>{{derived.mHit}}</span></div>
+      <div class="derived-stat"><label>P.EVA</label><span>{{derived.pEva}}</span></div>
+      <div class="derived-stat"><label>M.EVA</label><span>{{derived.mEva}}</span></div>
+      <div class="derived-stat"><label>P.ATK</label><span>{{derived.pAtk}}</span></div>
+      <div class="derived-stat"><label>M.ATK</label><span>{{derived.mAtk}}</span></div>
+      <div class="derived-stat"><label>P.DEF</label><span>{{derived.pDef}}</span></div>
+      <div class="derived-stat"><label>M.DEF</label><span>{{derived.mDef}}</span></div>
+      <div class="derived-stat"><label>Crit%</label><span>{{derived.critChance}}</span></div>
+      <div class="derived-stat"><label>Init</label><span>{{derived.initiative}}</span></div>
+      <div class="derived-stat"><label>Move</label><span>{{derived.movement}}</span></div>
+    </div>
+  </section>
+
+  {{!-- Resistances --}}
+  <section class="resistances">
+    <h2>Resistances</h2>
+    <div class="resistance-grid">
+      {{#each resistances as |value key|}}
+      <div class="resistance-entry">
+        <label>{{key}}</label>
+        <select name="system.resistances.{{key}}">
+          <option value="normal" {{#if (eq value "normal")}}selected{{/if}}>Normal</option>
+          <option value="resist" {{#if (eq value "resist")}}selected{{/if}}>Resist</option>
+          <option value="weak" {{#if (eq value "weak")}}selected{{/if}}>Weak</option>
+          <option value="immune" {{#if (eq value "immune")}}selected{{/if}}>Immune</option>
+          <option value="absorb" {{#if (eq value "absorb")}}selected{{/if}}>Absorb</option>
+        </select>
+      </div>
+      {{/each}}
+    </div>
+  </section>
+
+  {{!-- Abilities --}}
+  {{#if abilities.length}}
+  <section class="abilities-section">
+    <h2>Abilities</h2>
+    {{#each abilities}}
+    <div class="ability-entry" data-item-id="{{this._id}}">
+      <span class="item-name">{{this.name}}</span>
+      <span class="ability-type">{{this.system.abilityType}}</span>
+      <span class="ability-effect">{{this.system.effectText}}</span>
+    </div>
+    {{/each}}
+  </section>
+  {{/if}}
+
+  {{!-- Notes --}}
+  <section class="notes">
+    <h2>Notes</h2>
+    <div class="editor">
+      {{{enrichedNotes}}}
+    </div>
+  </section>
+</form>

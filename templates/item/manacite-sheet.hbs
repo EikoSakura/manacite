@@ -1,0 +1,80 @@
+<div class="manacite-fields">
+  <div class="form-group">
+    <label>Ability Type</label>
+    <select name="system.abilityType">
+      <option value="art" {{#if (eq system.abilityType "art")}}selected{{/if}}>Art</option>
+      <option value="magic" {{#if (eq system.abilityType "magic")}}selected{{/if}}>Magic</option>
+      <option value="passive" {{#if (eq system.abilityType "passive")}}selected{{/if}}>Passive</option>
+      <option value="reaction" {{#if (eq system.abilityType "reaction")}}selected{{/if}}>Reaction</option>
+    </select>
+  </div>
+
+  <div class="form-group">
+    <label>Target</label>
+    <input name="system.target" type="text" value="{{system.target}}" />
+  </div>
+
+  <div class="form-group">
+    <label>Range</label>
+    <input name="system.range" type="text" value="{{system.range}}" />
+  </div>
+
+  <div class="form-group">
+    <label>Governing Stat</label>
+    <select name="system.governingStat">
+      <option value="" {{#if (eq system.governingStat "")}}selected{{/if}}>None</option>
+      <option value="str" {{#if (eq system.governingStat "str")}}selected{{/if}}>STR</option>
+      <option value="vit" {{#if (eq system.governingStat "vit")}}selected{{/if}}>VIT</option>
+      <option value="agi" {{#if (eq system.governingStat "agi")}}selected{{/if}}>AGI</option>
+      <option value="dex" {{#if (eq system.governingStat "dex")}}selected{{/if}}>DEX</option>
+      <option value="int" {{#if (eq system.governingStat "int")}}selected{{/if}}>INT</option>
+      <option value="spr" {{#if (eq system.governingStat "spr")}}selected{{/if}}>SPR</option>
+      <option value="cha" {{#if (eq system.governingStat "cha")}}selected{{/if}}>CHA</option>
+      <option value="luk" {{#if (eq system.governingStat "luk")}}selected{{/if}}>LUK</option>
+    </select>
+  </div>
+
+  <div class="form-group">
+    <label>EVA Type</label>
+    <select name="system.evaType">
+      <option value="peva" {{#if (eq system.evaType "peva")}}selected{{/if}}>Physical</option>
+      <option value="meva" {{#if (eq system.evaType "meva")}}selected{{/if}}>Magical</option>
+      <option value="none" {{#if (eq system.evaType "none")}}selected{{/if}}>None</option>
+    </select>
+  </div>
+
+  <div class="form-group">
+    <label>MP Cost</label>
+    <input name="system.mpCost" type="number" value="{{system.mpCost}}" min="0" />
+  </div>
+
+  <div class="form-group">
+    <label>Manacite Rank</label>
+    <input name="system.mr" type="number" value="{{system.mr}}" min="1" max="5" />
+  </div>
+
+  <div class="form-group">
+    <label>Skill Rate (Base / Scaling)</label>
+    <div class="inline-inputs">
+      <input name="system.skillRate.base" type="number" value="{{system.skillRate.base}}" />
+      <span>+</span>
+      <input name="system.skillRate.scaling" type="number" value="{{system.skillRate.scaling}}" />
+      <span>× MR = {{system.effectiveSkillRate}}</span>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label>Mastered</label>
+    <input name="system.mastered" type="checkbox" {{#if system.mastered}}checked{{/if}} />
+  </div>
+
+  <div class="form-group">
+    <label>Fixed (no MR scaling)</label>
+    <input name="system.isFixed" type="checkbox" {{#if system.isFixed}}checked{{/if}} />
+  </div>
+
+  <div class="form-group">
+    <label>Effect</label>
+    <textarea name="system.effectText" rows="3">{{system.effectText}}</textarea>
+  </div>
+</div>

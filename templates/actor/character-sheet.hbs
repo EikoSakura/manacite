@@ -1,0 +1,178 @@
+<form class="manacite character-sheet" autocomplete="off">
+  {{!-- Header --}}
+  <header class="sheet-header">
+    <img class="profile-img" src="{{actor.img}}" alt="{{actor.name}}" />
+    <div class="header-fields">
+      <h1>
+        <input name="name" type="text" value="{{actor.name}}" placeholder="Character Name" />
+      </h1>
+      <div class="header-details">
+        <div class="detail">
+          <label>Level</label>
+          <span>{{system.level}}</span>
+        </div>
+        <div class="detail">
+          <label>Rank</label>
+          <span>{{system.adventurerRank}}</span>
+        </div>
+        <div class="detail">
+          <label>Ancestry</label>
+          <input name="system.ancestry" type="text" value="{{system.ancestry}}" />
+        </div>
+        <div class="detail">
+          <label>XP</label>
+          <span>{{system.xp.total}} ({{system.xp.available}} avail)</span>
+        </div>
+        <div class="detail">
+          <label>Gold</label>
+          <input name="system.gold" type="number" value="{{system.gold}}" min="0" />
+        </div>
+      </div>
+    </div>
+  </header>
+
+  {{!-- Resource Bars --}}
+  <section class="resource-bars">
+    <div class="resource hp-bar">
+      <label>HP</label>
+      <div class="bar-container">
+        <div class="bar-fill hp-fill" style="width: {{pct hp.value hp.max}}%"></div>
+        <div class="bar-text">
+          <input name="system.hp.value" type="number" value="{{hp.value}}" min="0" max="{{hp.max}}" />
+          <span>/ {{hp.max}}</span>
+        </div>
+      </div>
+    </div>
+    <div class="resource mp-bar">
+      <label>MP</label>
+      <div class="bar-container">
+        <div class="bar-fill mp-fill" style="width: {{pct mp.value mp.max}}%"></div>
+        <div class="bar-text">
+          <input name="system.mp.value" type="number" value="{{mp.value}}" min="0" max="{{mp.max}}" />
+          <span>/ {{mp.max}}</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {{!-- Core Stats --}}
+  <section class="stats-grid">
+    <h2>Core Stats</h2>
+    <div class="stat-list">
+      {{#each stats as |stat key|}}
+      <div class="stat-block">
+        <span class="stat-label">{{statLabel key}}</span>
+        <input name="system.stats.{{key}}.base" type="number" value="{{stat.base}}" min="1" class="stat-input" />
+        {{#if stat.mod}}
+          <span class="stat-mod {{#if (gt stat.mod 0)}}positive{{else}}negative{{/if}}">
+            {{signed stat.mod}}
+          </span>
+        {{/if}}
+        <span class="stat-total">= {{add stat.base stat.mod}}</span>
+        <span class="stat-growth">{{stat.growth}}%</span>
+      </div>
+      {{/each}}
+    </div>
+  </section>
+
+  {{!-- Derived Stats --}}
+  <section class="derived-stats">
+    <h2>Derived Stats</h2>
+    <div class="derived-grid">
+      <div class="derived-stat"><label>P.Hit</label><span>{{derived.pHit}}</span></div>
+      <div class="derived-stat"><label>M.Hit</label><span>{{derived.mHit}}</span></div>
+      <div class="derived-stat"><label>P.EVA</label><span>{{derived.pEva}}</span></div>
+      <div class="derived-stat"><label>M.EVA</label><span>{{derived.mEva}}</span></div>
+      <div class="derived-stat"><label>P.ATK</label><span>{{derived.pAtk}}</span></div>
+      <div class="derived-stat"><label>M.ATK</label><span>{{derived.mAtk}}</span></div>
+      <div class="derived-stat"><label>P.DEF</label><span>{{derived.pDef}}</span></div>
+      <div class="derived-stat"><label>M.DEF</label><span>{{derived.mDef}}</span></div>
+      <div class="derived-stat"><label>Crit%</label><span>{{derived.critChance}}</span></div>
+      <div class="derived-stat"><label>Init</label><span>{{derived.initiative}}</span></div>
+      <div class="derived-stat"><label>Move</label><span>{{derived.movement}}</span></div>
+    </div>
+  </section>
+
+  {{!-- Inventory --}}
+  <section class="inventory">
+    <h2>Inventory</h2>
+    {{#if weapons.length}}
+    <div class="item-list">
+      <h3>Weapons</h3>
+      {{#each weapons}}
+      <div class="item-entry" data-item-id="{{this._id}}">
+        <img src="{{this.img}}" width="24" height="24" />
+        <span class="item-name">{{this.name}}</span>
+        <span class="item-detail">Acc {{this.system.accuracy}} / Dmg {{this.system.damage}}</span>
+      </div>
+      {{/each}}
+    </div>
+    {{/if}}
+
+    {{#if armor.length}}
+    <div class="item-list">
+      <h3>Armor</h3>
+      {{#each armor}}
+      <div class="item-entry" data-item-id="{{this._id}}">
+        <img src="{{this.img}}" width="24" height="24" />
+        <span class="item-name">{{this.name}}</span>
+        <span class="item-detail">P.DEF {{this.system.pdef}} / M.DEF {{this.system.mdef}}</span>
+      </div>
+      {{/each}}
+    </div>
+    {{/if}}
+
+    {{#if consumables.length}}
+    <div class="item-list">
+      <h3>Consumables</h3>
+      {{#each consumables}}
+      <div class="item-entry" data-item-id="{{this._id}}">
+        <img src="{{this.img}}" width="24" height="24" />
+        <span class="item-name">{{this.name}}</span>
+        <span class="item-detail">x{{this.system.quantity}}</span>
+      </div>
+      {{/each}}
+    </div>
+    {{/if}}
+  </section>
+
+  {{!-- Manacite --}}
+  {{#if manacite.length}}
+  <section class="manacite-section">
+    <h2>Manacite ({{manacite.length}} / {{maxManaciteSlots}})</h2>
+    {{#each manacite}}
+    <div class="manacite-entry" data-item-id="{{this._id}}">
+      <img src="{{this.img}}" width="24" height="24" />
+      <span class="item-name">{{this.name}}</span>
+      <span class="manacite-mr">MR {{this.system.mr}}</span>
+      <span class="manacite-type">{{this.system.abilityType}}</span>
+      {{#unless (eq this.system.abilityType "passive")}}
+        <span class="manacite-mp">{{this.system.mpCost}} MP</span>
+      {{/unless}}
+      {{#if this.system.mastered}}<span class="mastered-badge">Mastered</span>{{/if}}
+    </div>
+    {{/each}}
+  </section>
+  {{/if}}
+
+  {{!-- Traits --}}
+  {{#if traits.length}}
+  <section class="traits-section">
+    <h2>Traits</h2>
+    {{#each traits}}
+    <div class="trait-entry" data-item-id="{{this._id}}">
+      <span class="item-name">{{this.name}}</span>
+      <span class="trait-effect">{{this.system.effect}}</span>
+    </div>
+    {{/each}}
+  </section>
+  {{/if}}
+
+  {{!-- Biography --}}
+  <section class="biography">
+    <h2>Biography</h2>
+    <div class="editor">
+      {{{enrichedBiography}}}
+    </div>
+  </section>
+</form>
